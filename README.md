@@ -2,7 +2,7 @@
 
 Turn a year of applications, interviews, rejections and cold emails into cards worth posting.
 
-**Live:** https://cyberhim.github.io/application-wrapped/
+**Live:** https://2026-application-wrapped.vercel.app
 
 ![The start screen: the title has fallen into a pile with envelopes, stamps and cards](docs/start.png)
 
@@ -66,4 +66,4 @@ npm test         # run the tests
 npm run build    # build to dist/
 ```
 
-Every push to `main` is tested, built and put on GitHub Pages by [`.github/workflows/site.yml`](.github/workflows/site.yml). `netlify.toml` is there for hosting it on Netlify instead. Made by [CYBERHIM](https://github.com/CYBERHIM). Not connected to Google, LinkedIn or Spotify.
+Every push to `main` is tested, built and put on a [GitHub Pages mirror](https://cyberhim.github.io/application-wrapped/) by [`.github/workflows/site.yml`](.github/workflows/site.yml). The main site is on Vercel (`vercel.json`); `netlify.toml` is there for Netlify. Made by [CYBERHIM](https://github.com/CYBERHIM). Not connected to Google, LinkedIn or Spotify.
