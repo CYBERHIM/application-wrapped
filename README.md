@@ -2,7 +2,7 @@
 
 Turn a year of applications, interviews, rejections and cold emails into cards worth posting.
 
-**Live:** https://2026-application-wrapped.vercel.app
+**Live:** https://application-wrapped-2026.vercel.app
 
 ![The start screen: the title has fallen into a pile with envelopes, stamps and cards](docs/start.png)
 
