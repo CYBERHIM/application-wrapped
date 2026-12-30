@@ -2,7 +2,7 @@
 
 Turn a year of applications, interviews, rejections and cold emails into cards worth posting.
 
-**Live:** https://2026-application-wrapped.netlify.app
+**Live:** https://cyberhim.github.io/application-wrapped/
 
 ![The start screen: the title has fallen into a pile with envelopes, stamps and cards](docs/start.png)
 
@@ -10,7 +10,7 @@ Turn a year of applications, interviews, rejections and cold emails into cards w
 
 1. **Start.** Load a Gmail export from Google Takeout, or type your numbers.
 2. **Check.** Clear results are counted. Anything unclear is shown with the email behind it, and you decide.
-3. **Style.** Add a name, a photo and one of five colour palettes.
+3. **Style.** Add a name, a photo and one of 13 colour themes, or pick your own two colours.
 4. **Share.** Download a PDF carousel, MP4, GIF or single image, with a caption.
 
 | Check | Style | Phone |
@@ -52,7 +52,7 @@ src/
     sort.js             finds applications, results and cold emails
     reader.worker.js    runs both off the main thread
     deck.js             draws the cards
-    palettes.js         the five palettes
+    palettes.js         the themes, and the maker that turns two colours into a readable palette
     export.js video.js  PDF, PNG, GIF and MP4
 tests/
 ```
@@ -66,4 +66,4 @@ npm test         # run the tests
 npm run build    # build to dist/
 ```
 
-Netlify builds from `netlify.toml`. Made by [CYBERHIM](https://github.com/CYBERHIM). Not connected to Google, LinkedIn or Spotify.
+Every push to `main` is tested, built and put on GitHub Pages by [`.github/workflows/site.yml`](.github/workflows/site.yml). `netlify.toml` is there for hosting it on Netlify instead. Made by [CYBERHIM](https://github.com/CYBERHIM). Not connected to Google, LinkedIn or Spotify.

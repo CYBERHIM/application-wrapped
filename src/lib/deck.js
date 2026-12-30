@@ -117,11 +117,11 @@ const fills = () => ({ yes: C.pop, next: C.alt, no: C.hit, ghosted: C.deep, wait
 function cover(c, deck, i, t) {
   const { data, opts } = deck;
   c.fillStyle = C.main; c.fillRect(0, 0, W, H);
-  chrome(c, deck, i, "A year of applying", C.ink);
+  chrome(c, deck, i, "A year of applying", C.text);
   enter(c, t, 0.05, () => { const n = first(data.name).toUpperCase(); const s = fit(c, n, 190, IN); text(c, n, M - 6, 172 + s * 0.78, C.onMain); });
   enter(c, t, 0.15, () => {
-    let s = fit(c, "APPLICATION", 200, IN); text(c, "APPLICATION", M - 6, 480, C.ink);
-    s = fit(c, "WRAPPED", 220, IN); text(c, "WRAPPED", M - 8, 480 + s * 0.84, C.ink);
+    let s = fit(c, "APPLICATION", 200, IN); text(c, "APPLICATION", M - 6, 480, C.text);
+    s = fit(c, "WRAPPED", 220, IN); text(c, "WRAPPED", M - 8, 480 + s * 0.84, C.text);
   });
   enter(c, t, 0.3, () => {
     const x = M, y = 690, w = IN, h = 430;
@@ -141,7 +141,7 @@ function cover(c, deck, i, t) {
   });
   enter(c, t, 0.45, () => {
     font(c, 500, 40, SANS, -0.5);
-    wrap(c, opts.tagline || DEFAULT_LINE, IN - 20).slice(0, 2).forEach((l, k) => text(c, l, M, 1184 + k * 46, C.ink));
+    wrap(c, opts.tagline || DEFAULT_LINE, IN - 20).slice(0, 2).forEach((l, k) => text(c, l, M, 1184 + k * 46, C.text));
   });
 }
 
@@ -283,7 +283,7 @@ function outro(c, deck, i, t) {
 
 const DRAW = { cover, total, results: resultsSlide, months, cold, outro };
 export function drawSlide(c, i, deck, t) {
-  C = PALETTES[deck.opts.palette] || PALETTES.airmail;
+  C = deck.opts.colours || PALETTES.airmail;
   c.save(); c.textBaseline = "alphabetic"; c.textAlign = "left"; DRAW[deck.slides[i]](c, deck, i, t); c.restore();
 }
 export const SLIDE_SECONDS = 3.2;
@@ -294,17 +294,17 @@ export function drawDeckAt(c, deck, time) {
 
 // ---------- everything on one image ----------
 export function drawPoster(c, deck, t = 3) {
-  C = PALETTES[deck.opts.palette] || PALETTES.airmail;
+  C = deck.opts.colours || PALETTES.airmail;
   const { data: d, opts } = deck;
   c.save(); c.textBaseline = "alphabetic"; c.textAlign = "left";
   c.fillStyle = C.main; c.fillRect(0, 0, W, H);
-  font(c, 500, 24, MONO, 1); text(c, "A YEAR OF APPLYING", M, 96, C.ink);
+  font(c, 500, 24, MONO, 1); text(c, "A YEAR OF APPLYING", M, 96, C.text);
   c.textAlign = "right"; c.fillText("2026 EDITION", W - M, 96); c.textAlign = "left";
   c.save(); c.globalAlpha = 0.35; c.fillRect(M, 122, IN, 2); c.restore();
   const room = opts.photo ? IN - 230 : IN;
   enter(c, t, 0.05, () => {
     const n = ((d.name || "").trim() || "Your name").toUpperCase(); const s = fit(c, n, 84, room); text(c, n, M - 3, 160 + s * 0.8, C.onMain);
-    fit(c, "APPLICATION", 128, room); text(c, "APPLICATION", M - 5, 330, C.ink); fit(c, "WRAPPED", 128, room); text(c, "WRAPPED", M - 5, 434, C.ink);
+    fit(c, "APPLICATION", 128, room); text(c, "APPLICATION", M - 5, 330, C.text); fit(c, "WRAPPED", 128, room); text(c, "WRAPPED", M - 5, 434, C.text);
     if (opts.photo) photo(c, opts.photo, W - M - 100, 300, 100, C.pop);
   });
   enter(c, t, 0.15, () => {
@@ -324,7 +324,7 @@ export function drawPoster(c, deck, t = 3) {
     box(c, x, y, tw, th, 20, bg); const s = fit(c, v, 84, tw - 44); text(c, v, x + 20, y + 30 + s * 0.78, fg);
     font(c, 500, 28, SANS, -0.2); text(c, l, x + 22, y + th - 26, fg);
   }));
-  font(c, 500, 22, MONO, 0.5); text(c, opts.showLink && opts.link ? `MAKE YOURS AT ${opts.link.toUpperCase()}` : "ON TO THE NEXT ONE", M, H - 62, C.ink);
+  font(c, 500, 22, MONO, 0.5); text(c, opts.showLink && opts.link ? `MAKE YOURS AT ${opts.link.toUpperCase()}` : "ON TO THE NEXT ONE", M, H - 62, C.text);
   airmail(c, 0, H - 24, W, 24, C.paper, C.alt);
   c.restore();
 }

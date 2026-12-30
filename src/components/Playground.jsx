@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import Matter from "matter-js";
 import { buildDeck, drawSlide } from "../lib/deck.js";
-import { PALETTES } from "../lib/palettes.js";
 import { SAMPLE } from "../state.js";
 
 const { Bodies, Body, Composite, Constraint, Engine, Query } = Matter;
@@ -14,10 +13,10 @@ const pick = (a) => a[Math.floor(Math.random() * a.length)];
  * The title as real objects: it holds still, drops, piles up with envelopes, stamps and cards,
  * and can be picked up and thrown. `mail` is the number of emails read so far; new ones rain in.
  */
-export default function Playground({ palette, mail = 0 }) {
-  const canvas = useRef(null), world = useRef(null), colours = useRef(PALETTES[palette]);
+export default function Playground({ colours: now, mail = 0, onColours }) {
+  const canvas = useRef(null), world = useRef(null), colours = useRef(now);
   const [down, setDown] = useState(false);
-  colours.current = PALETTES[palette];
+  colours.current = now;
 
   useEffect(() => {
     const el = canvas.current, box = el.parentElement, c = el.getContext("2d");
@@ -30,7 +29,7 @@ export default function Playground({ palette, mail = 0 }) {
 
     // small copies of the real cards, to throw about
     const mini = (i) => {
-      const deck = buildDeck({ ...SAMPLE, name: "Ada Okafor" }, { palette: Object.keys(PALETTES).find((k) => PALETTES[k] === colours.current), tagline: "" });
+      const deck = buildDeck({ ...SAMPLE, name: "Ada Okafor" }, { colours: colours.current, tagline: "" });
       const full = document.createElement("canvas"); full.width = 432; full.height = 540;
       const g = full.getContext("2d"); g.scale(0.4, 0.4); drawSlide(g, i, deck, 3);
       return full;
@@ -86,7 +85,7 @@ export default function Playground({ palette, mail = 0 }) {
       }, i * 45));
       if (!extras.length) {
         const u = unit(), phone = w < 520;
-        (phone ? [0, 2] : [0, 2, 4]).forEach((s, k) => later(() => add({ kind: "card", w: u * 1.5, h: u * 1.875, img: mini(s) }), 900 + k * 380));
+        (phone ? [0, 2] : [0, 2, 4]).forEach((s, k) => later(() => add({ kind: "card", w: u * 1.5, h: u * 1.875, slide: s, img: mini(s) }), 900 + k * 380));
         [["YES", "pop"], ["NO", "deep"], ["…", "alt"]].forEach(([t, tint], k) => later(() => add({ kind: "stamp", r: u * 0.5, t, tint }), 1100 + k * 420));
         for (let k = 0; k < (phone ? 5 : 9); k++) later(() => add(letter()), 1000 + k * 190);
       }
@@ -104,7 +103,7 @@ export default function Playground({ palette, mail = 0 }) {
       if (a.kind === "letter") {
         // while it waits, the title dances
         if (b.isStatic && !b.from && !calm) c.translate(0, Math.sin(now / 260 - a.i * 0.45) * a.s * 0.035);
-        c.font = FACE.replace("%", a.s); c.textAlign = "center"; c.textBaseline = "alphabetic"; c.fillStyle = p.ink; c.fillText(a.ch, 0, a.s * 0.365);
+        c.font = FACE.replace("%", a.s); c.textAlign = "center"; c.textBaseline = "alphabetic"; c.fillStyle = p.text; c.fillText(a.ch, 0, a.s * 0.365);
       } else if (a.kind === "mail") {
         c.fillStyle = p[a.tint]; c.strokeStyle = p.ink; c.lineWidth = Math.max(2, a.w * 0.035); c.lineJoin = "round";
         c.beginPath(); c.roundRect(-a.w / 2, -a.h / 2, a.w, a.h, a.w * 0.07); c.fill(); c.stroke();
@@ -172,6 +171,7 @@ export default function Playground({ palette, mail = 0 }) {
     });
     world.current = {
       drop, lift,
+      repaint: () => { extras.forEach((b) => { if (b.art.kind === "card") b.art.img = mini(b.art.slide); }); wake(); },
       rain: (n) => { for (let k = 0; k < n; k++) later(() => {
         const mails = extras.filter((b) => b.art.kind === "mail");
         if (mails.length >= MAX_MAIL) { Composite.remove(engine.world, mails[0]); extras.splice(extras.indexOf(mails[0]), 1); }
@@ -182,7 +182,7 @@ export default function Playground({ palette, mail = 0 }) {
     return () => { off = true; cancelAnimationFrame(raf); timers.forEach(clearTimeout); ro.disconnect(); Engine.clear(engine); };
   }, []);
 
-  useEffect(() => { world.current?.wake(); }, [palette]);
+  useEffect(() => { world.current?.repaint(); }, [now]);
   const rained = useRef(0);
   useEffect(() => { // about one envelope for every 40 emails read
     if (!mail) { rained.current = 0; return; }
@@ -193,7 +193,10 @@ export default function Playground({ palette, mail = 0 }) {
   return (
     <div className="play">
       <canvas ref={canvas} aria-hidden="true" />
-      <button type="button" className="toss" onClick={() => (down ? world.current?.lift() : world.current?.drop())}>{down ? "Put it back" : "Drop it"}</button>
+      <div className="toss">
+        <button type="button" onClick={onColours}>New colours</button>
+        <button type="button" onClick={() => (down ? world.current?.lift() : world.current?.drop())}>{down ? "Put it back" : "Drop it"}</button>
+      </div>
     </div>
   );
 }

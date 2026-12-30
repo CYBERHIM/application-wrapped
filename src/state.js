@@ -9,7 +9,7 @@ export const initial = {
   mode: null, // "mail" or "type"
   typed: Object.fromEntries(FIELDS.map((k) => [k, ""])),
   apps: [], months: null, read: null, cold: { sent: 0, replied: 0 },
-  name: "", line: "", palette: "airmail", showLink: true, photo: null, caption: null,
+  name: "", line: "", palette: "airmail", own: { main: "#00a3a3", pop: "#ffd23f" }, showLink: true, photo: null, caption: null,
 };
 
 const edit = (s, id, patch) => ({ ...s, apps: s.apps.map((a) => (a.id === id ? { ...a, ...patch } : a)) });

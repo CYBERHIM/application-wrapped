@@ -1,11 +1,13 @@
 import { useState } from "react";
 import Dance from "./Dance.jsx";
 import { DEFAULT_LINE } from "../lib/deck.js";
-import { PALETTES } from "../lib/palettes.js";
+import { derive, PALETTES, shuffle } from "../lib/palettes.js";
+
+const Swatch = ({ p }) => <span className="sw" style={{ background: p.main }}>{[p.ink, p.pop, p.alt, p.deep].map((c, i) => <i key={i} style={{ background: c }} />)}</span>;
 
 export default function Style({ state, dispatch }) {
   const set = (patch) => dispatch({ type: "set", patch });
-  const [error, setError] = useState("");
+  const [error, setError] = useState(""), own = derive(state.own.main, state.own.pop);
   const pick = (f) => {
     if (!f) return;
     const img = new Image(), url = URL.createObjectURL(f);
@@ -27,11 +29,20 @@ export default function Style({ state, dispatch }) {
         {Object.entries(PALETTES).map(([k, p]) => (
           <label key={k}>
             <input type="radio" name="palette" value={k} checked={state.palette === k} onChange={() => set({ palette: k })} />
-            <span className="sw" style={{ background: p.main }}>{[p.ink, p.pop, p.alt, p.deep].map((c, i) => <i key={i} style={{ background: c }} />)}</span>
+            <Swatch p={p} />
             {p.label}
           </label>
         ))}
+        <label>
+          <input type="radio" name="palette" value="own" checked={state.palette === "own"} onChange={() => set({ palette: "own" })} />
+          <Swatch p={own} />Your own
+        </label>
       </fieldset>
+      <div className="own">
+        <label>Main colour<input type="color" value={state.own.main} onChange={(e) => set({ palette: "own", own: { ...state.own, main: e.target.value } })} /></label>
+        <label>Highlight<input type="color" value={state.own.pop} onChange={(e) => set({ palette: "own", own: { ...state.own, pop: e.target.value } })} /></label>
+        <button type="button" className="ghost" onClick={() => set({ palette: "own", own: shuffle() })}>Surprise me</button>
+      </div>
       <label className="line">Cover line<input id="line" value={state.line} maxLength={80} placeholder={DEFAULT_LINE} onChange={(e) => set({ line: e.target.value })} /></label>
       <div className="photo">
         <label className="ghost"><input type="file" accept="image/*" onChange={(e) => { pick(e.target.files[0]); e.target.value = ""; }} />{state.photo ? "Change photo" : "Add a photo"}</label>
