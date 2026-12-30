@@ -1,0 +1,27 @@
+// Never used to write rules. Only scored, so the score stays honest.
+// If you change the sorter because of a line here, move that line to unseen.js and write a new one.
+export const HOLDOUT = [
+  ["no", "Your application to Kestrel", "Dear Ada, thank you for your application. On this occasion we will not be inviting you to interview."],
+  ["no", "Bursary panel result", "Dear Ada, the bursary panel has met and your request could not be supported this year."],
+  ["no", "Update from Kestrel", "Hi Ada, thanks for your patience. Another applicant accepted the role this morning, so we are closing the process."],
+  ["no", "Pitch night", "Hello Ada, your startup did not qualify for the final list of the pitch competition. Do try next year."],
+  ["no", "Trainee intake 2026", "Dear Candidate, we regret that we are unable to progress your application."],
+  ["no", "Mentorship cohort", "Hi Ada, sadly all places in this cohort have gone to other applicants."],
+  ["yes", "Offer: Junior Tester", "Hello Ada, it gives me great joy to offer you the role of Junior Tester at Kestrel."],
+  ["yes", "Congratulations Ada!", "You have been admitted into the Kestrel Leadership Academy, 2026 intake."],
+  ["yes", "Grant award", "Dear Ada, your project will receive a Seedling Grant of 1,000 dollars. The agreement is attached."],
+  ["yes", "Welcome to the team", "Hi Ada, welcome to the Kestrel team! Your internship starts on Monday."],
+  ["yes", "Hackathon winners", "Well done Ada, your team took first place at CodeFest hackathon."],
+  ["next", "Interview: Junior Tester", "Hi Ada, please pick a time for your interview using the link below."],
+  ["next", "You're through to the next round", "Great news! Your entry has made it to the next round of the National Essay Competition."],
+  ["next", "Kestrel test", "Dear Ada, as part of your application you are required to sit an aptitude test on 4 May."],
+  ["applied", "Kestrel careers", "Dear Ada, thank you for your application for the role of Junior Tester. We are reviewing it now."],
+  ["applied", "Seedling Grant: we got it", "Your application has been submitted. No further action is needed."],
+  ["applied", "Receipt of application", "This email confirms receipt of your application to the Kestrel Leadership Academy."],
+  [null, "Kestrel careers day", "Come and meet recruiters and candidates at our open day.", { bulk: true }],
+  [null, "Lecture moved", "Dear students, the lecture for MAT 301 has moved to LT2."],
+  [null, "Your subscription", "Your plan renews on 1 May. You can cancel at any time."],
+  [null, "Alumni spotlight", "How Kemi won a scholarship to Leeds and landed her first role.", { bulk: true }],
+  [null, "Lunch", "Are we still on for lunch tomorrow?"],
+  [null, "Match results", "Your side was not selected for Saturday's game."],
+];
